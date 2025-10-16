@@ -1,0 +1,279 @@
+/* Reset et style global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(45deg, #1a1a2e, #162447, #0f3460);
+  background-size: 200% 200%;
+  animation: gradientAnimation 15s ease infinite;
+  color: #e0e0e0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Animation de fond */
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Conteneur principal */
+div {
+  max-width: 90%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+  border: 1px solid rgba(0, 255, 255, 0.5);
+}
+
+/* Titre */
+h1 {
+  text-align: center;
+  color: #00ffcc;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+}
+
+/* Formulaire de création */
+.create_form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.create_form input {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #00ffcc;
+  border-radius: 8px;
+  color: #e0e0e0;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.create_form input:focus {
+  border-color: #ff0077;
+  box-shadow: 0 0 10px #ff0077;
+}
+
+.create_form button {
+  padding: 12px 20px;
+  background: linear-gradient(45deg, #00ffcc, #ff0077);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.create_form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff0077;
+}
+
+/* Liste des tâches */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #00ffcc #1a1a2e;
+}
+
+ul::-webkit-scrollbar {
+  height: 8px;
+}
+
+ul::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: #00ffcc;
+  border-radius: 4px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: slideIn 0.5s ease forwards;
+  min-width: fit-content;
+  max-width: none;
+}
+
+li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+li span {
+  white-space: nowrap;
+  flex: 1;
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #ff0077;
+  text-shadow: 0 0 5px #ff0077;
+}
+
+/* Animation d'apparition des tâches */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Boutons d'action */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-left: 10px;
+}
+
+.actions button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.actions button:first-child {
+  background: linear-gradient(45deg, #ffeb3b, #ffc107);
+  color: #000;
+  box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+}
+
+.actions button:first-child:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ffeb3b;
+}
+
+.actions button:last-child {
+  background: linear-gradient(45deg, #ff1744, #d81b60);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
+}
+
+.actions button:last-child:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ff1744;
+}
+
+/* Formulaire d'édition */
+.edit_form {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.edit_form input {
+  flex: 1;
+  padding: 8px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #00ffcc;
+  border-radius: 5px;
+  color: #e0e0e0;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.edit_form input:focus {
+  border-color: #ff0077;
+  box-shadow: 0 0 10px #ff0077;
+}
+
+.edit_form button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.edit_form button:first-child {
+  background: linear-gradient(45deg, #00e676, #4caf50);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+}
+
+.edit_form button:first-child:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00e676;
+}
+
+.edit_form button:last-child {
+  background: linear-gradient(45deg, #78909c, #455a64);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(120, 144, 156, 0.5);
+}
+
+.edit_form button:last-child:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #78909c;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  div {
+    padding: 20px;
+  }
+
+  .create_form,
+  .edit_form {
+    flex-direction: column;
+  }
+
+  .create_form input,
+  .create_form button,
+  .edit_form input,
+  .edit_form button {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Police personnalisée */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');

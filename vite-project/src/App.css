@@ -1,0 +1,107 @@
+/* Reset et style global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Conteneur principal */
+div {
+  max-width: 600px;
+  width: 100%;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Titre */
+h1 {
+  text-align: center;
+  color: #1a73e8;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+/* Formulaire de création */
+.create_form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.create_form input {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.create_form input:focus {
+  border-color: #1a73e8;
+}
+
+.create_form button {
+  padding: 12px 20px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.create_form button:hover {
+  background-color: #1557b0;
+}
+
+/* Liste des tâches */
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+li:hover {
+  background-color: #e8ecef;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  div {
+    padding: 15px;
+  }
+
+  .create_form {
+    flex-direction: column;
+  }
+
+  .create_form input,
+  .create_form button {
+    width: 100%;
+  }
+}
